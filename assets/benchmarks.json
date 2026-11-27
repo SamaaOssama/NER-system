@@ -1,0 +1,22 @@
+{
+  "source": "notebooks/ner_conll2003.ipynb, CoNLL-2003 test set (3,453 sentences, 5,648 entities), Kaggle T4",
+  "summary": {
+    "LSTM":       {"dev F1": 0.8675, "test P": 0.7907, "test R": 0.8369, "test F1": 0.8132, "test F1 (strict)": 0.8337, "params (M)": 2.85,   "train time (min)": 2.9, "inference (sent/s)": 4002},
+    "BiLSTM":     {"dev F1": 0.9355, "test P": 0.8864, "test R": 0.8962, "test F1": 0.8913, "test F1 (strict)": 0.8962, "params (M)": 3.13,   "train time (min)": 3.9, "inference (sent/s)": 4002},
+    "BiLSTM-CRF": {"dev F1": 0.9449, "test P": 0.9016, "test R": 0.9040, "test F1": 0.9028, "test F1 (strict)": 0.9030, "params (M)": 3.13,   "train time (min)": 4.2, "inference (sent/s)": 3586},
+    "BERT":       {"dev F1": 0.9489, "test P": 0.9024, "test R": 0.9203, "test F1": 0.9113, "test F1 (strict)": 0.9145, "params (M)": 107.73, "train time (min)": 8.1, "inference (sent/s)": 383}
+  },
+  "per_entity_f1": {
+    "PER":  {"LSTM": 0.9221, "BiLSTM": 0.9491, "BiLSTM-CRF": 0.9551, "BERT": 0.9622},
+    "ORG":  {"LSTM": 0.7184, "BiLSTM": 0.8539, "BiLSTM-CRF": 0.8747, "BERT": 0.8926},
+    "LOC":  {"LSTM": 0.8486, "BiLSTM": 0.9104, "BiLSTM-CRF": 0.9179, "BERT": 0.9328},
+    "MISC": {"LSTM": 0.7041, "BiLSTM": 0.8008, "BiLSTM-CRF": 0.8142, "BERT": 0.7920}
+  },
+  "invalid_transitions": {"LSTM": 322, "BiLSTM": 78, "BiLSTM-CRF": 2, "BERT": 53},
+  "errors": {
+    "LSTM":       {"correct": 4727, "boundary error": 315, "type error": 462, "type + boundary error": 63, "missed": 81,  "spurious": 204},
+    "BiLSTM":     {"correct": 5062, "boundary error": 120, "type error": 262, "type + boundary error": 76, "missed": 128, "spurious": 147},
+    "BiLSTM-CRF": {"correct": 5106, "boundary error": 93,  "type error": 278, "type + boundary error": 69, "missed": 102, "spurious": 135},
+    "BERT":       {"correct": 5198, "boundary error": 94,  "type error": 230, "type + boundary error": 67, "missed": 59,  "spurious": 158}
+  }
+}
