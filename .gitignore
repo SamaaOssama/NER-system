@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Jupyter / Gradio
+.ipynb_checkpoints/
+.gradio/
+flagged/
+
+# Editors
+*.code-workspace
+.vscode/
+
+# Kaggle downloads and secrets
+kaggle_output/
+kaggle.json
+access_token
+.env
+
+# BERT weights (~430 MB) are over GitHub's 100 MB limit: host them on the Hugging Face Hub instead
+artifacts/bert-ner/
